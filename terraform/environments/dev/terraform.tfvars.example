@@ -1,0 +1,36 @@
+# Development Environment - Terraform Variables
+# Copy this file to terraform.tfvars and update with your values
+# IMPORTANT: terraform.tfvars is gitignored - never commit credentials!
+
+# General Configuration
+aws_region   = "us-east-1"
+project_name = "cloud-portfolio"
+environment  = "dev"
+owner_email  = "your-email@example.com"  # CHANGE THIS!
+
+# VPC Configuration
+vpc_cidr           = "10.1.0.0/16"
+availability_zones = ["us-east-1a", "us-east-1b"]
+
+# Subnet Configuration
+public_subnet_cidrs     = ["10.1.1.0/24", "10.1.2.0/24"]
+private_subnet_cidrs    = ["10.1.10.0/24", "10.1.11.0/24"]
+database_subnet_cidrs   = ["10.1.20.0/24", "10.1.21.0/24"]
+management_subnet_cidrs = ["10.1.30.0/24"]
+
+# NAT Gateway Configuration
+# Use single NAT Gateway for dev to save costs (~$32/month vs ~$64/month)
+enable_nat_gateway = true
+single_nat_gateway = true
+
+# VPC Flow Logs
+# Set to true if you want to monitor network traffic (incurs CloudWatch costs)
+enable_flow_logs          = false
+flow_logs_retention_days  = 7
+
+# Additional Tags
+additional_tags = {
+  Terraform   = "true"
+  Team        = "DevOps"
+  Purpose     = "Learning"
+}
